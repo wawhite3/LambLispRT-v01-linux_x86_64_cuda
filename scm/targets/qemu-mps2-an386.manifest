@@ -1,0 +1,79 @@
+# Copyright 2026 by Frobenius Norm LLC 2026-12-10
+# [P335] QEMU mps2 (emulated Cortex-M): the Portenta list, plus the on-device test suites at the
+# bottom -- QEMU has no LLIP to deliver them at test time.  The image is carried inside the
+# firmware and written to the RAM-backed littlefs at boot (zephyr/boards/mps2_*.overlay).
+extends: host
+-ll_tests
+-ll_tests/gabriel
+-features/Cuda.scm
+-features/Ros.scm
+-demos/demo-sandbox.scm
+-demos/demo-supervisor.scm
+-demos/demo-telemetry.scm
+-demos/Music.scm
+-demos/Personality.scm
+-tools/ncg_iota_bench.scm
+-features/ros-cdr.scm
+-features/ros-cdr-types.scm
+-features/ros-rtps.scm
+-features/ros-zenoh.scm
+-features/ros-zenoh-session.scm
+-ros-zenoh-board.scm
+-features/enip-client.scm
+-features/bacnet.scm
+-features/nettime.scm
+-tools/llip-client.scm
+features/llip-serial.scm
+file: tests/ll_tests/bench-runner.scm -> ll_tests/bench-runner.scm
+file: tests/ll_tests/benchmarks.scm   -> ll_tests/benchmarks.scm
+file: vendor/gabriel/puzzle.scm       -> ll_tests/gabriel/puzzle.scm
+file: vendor/gabriel/browse.scm       -> ll_tests/gabriel/browse.scm
+file: vendor/gabriel/triangl.scm      -> ll_tests/gabriel/triangl.scm
+
+# The on-device suites, embedded so QEMU runs them without LLIP: w3_test.sh subsystem:files plus R7RS.
+file: tests/ll_tests/subsystem-runner.scm -> ll_tests/subsystem-runner.scm
+file: tests/ll_tests/let-tests.scm -> ll_tests/let-tests.scm
+file: tests/ll_tests/named-let-tests.scm -> ll_tests/named-let-tests.scm
+file: tests/ll_tests/letrec-tests.scm -> ll_tests/letrec-tests.scm
+file: tests/ll_tests/loop-tests.scm -> ll_tests/loop-tests.scm
+file: tests/ll_tests/qq-tests.scm -> ll_tests/qq-tests.scm
+file: tests/ll_tests/syntax-rules-tests.scm -> ll_tests/syntax-rules-tests.scm
+file: tests/ll_tests/bytecode-tests.scm -> ll_tests/bytecode-tests.scm
+file: tests/ll_tests/ncg-tests.scm -> ll_tests/ncg-tests.scm
+file: tests/ll_tests/bug-tests.scm -> ll_tests/bug-tests.scm
+file: tests/ll_tests/gc-sr-regression.scm -> ll_tests/gc-sr-regression.scm
+file: tests/ll_tests/hardware-tests.scm -> ll_tests/hardware-tests.scm
+file: tests/ll_tests/modbus-tests.scm -> ll_tests/modbus-tests.scm
+file: tests/ll_tests/crypto-tests.scm -> ll_tests/crypto-tests.scm
+file: tests/ll_tests/llip-auth-tests.scm -> ll_tests/llip-auth-tests.scm
+file: tests/ll_tests/wifi-tests.scm -> ll_tests/wifi-tests.scm
+file: tests/ll_tests/llip-server-tests.scm -> ll_tests/llip-server-tests.scm
+file: tests/ll_tests/idle-heap-tests.scm -> ll_tests/idle-heap-tests.scm
+file: tests/ll_tests/array-tests.scm -> ll_tests/array-tests.scm
+file: tests/ll_tests/behaviors-tests.scm -> ll_tests/behaviors-tests.scm
+file: tests/ll_tests/ncg-differential.scm -> ll_tests/ncg-differential.scm
+file: tests/ll_tests/eval-order-tests.scm -> ll_tests/eval-order-tests.scm
+file: tests/ll_tests/eval-progress-tests.scm -> ll_tests/eval-progress-tests.scm
+file: tests/ll_tests/root-depth-tests.scm -> ll_tests/root-depth-tests.scm
+file: tests/ll_tests/ncg-demote-tests.scm -> ll_tests/ncg-demote-tests.scm
+file: tests/ll_tests/proc-slots-tests.scm -> ll_tests/proc-slots-tests.scm
+file: tests/ll_tests/json-tests.scm -> ll_tests/json-tests.scm
+file: tests/ll_tests/bitwise-tests.scm -> ll_tests/bitwise-tests.scm
+file: tests/ll_tests/csv-tests.scm -> ll_tests/csv-tests.scm
+file: tests/ll_tests/bacnet-tests.scm -> ll_tests/bacnet-tests.scm
+file: tests/ll_tests/struct-tests.scm -> ll_tests/struct-tests.scm
+file: tests/ll_tests/p86-test.scm -> ll_tests/p86-test.scm
+file: tests/ll_tests/cuda-free-tests.scm -> ll_tests/cuda-free-tests.scm
+file: tests/ll_tests/r7rs-tests.scm -> ll_tests/r7rs-tests.scm
+# The conform tier (w3_test.sh conform:files), smoke and gc-stress.
+file: tests/ll_tests/conform-runner.scm -> ll_tests/conform-runner.scm
+file: tests/ll_tests/rxrs-tests.scm -> ll_tests/rxrs-tests.scm
+file: tests/ll_tests/r5rs-pitfall.scm -> ll_tests/r5rs-pitfall.scm
+file: tests/ll_tests/p310-composed-tests.scm -> ll_tests/p310-composed-tests.scm
+file: tests/ll_tests/numeric-tower-tests.scm -> ll_tests/numeric-tower-tests.scm
+file: tests/ll_tests/p310-crossprod-tests.scm -> ll_tests/p310-crossprod-tests.scm
+file: tests/ll_tests/p310-crossprod-domain.scm -> ll_tests/p310-crossprod-domain.scm
+file: tests/ll_tests/p310-fuzz-tests.scm -> ll_tests/p310-fuzz-tests.scm
+file: tests/ll_tests/p310-canon.scm -> ll_tests/p310-canon.scm
+file: tests/ll_tests/smoke-tests.scm -> ll_tests/smoke-tests.scm
+file: tests/ll_tests/gc-stress-tests.scm -> ll_tests/gc-stress-tests.scm

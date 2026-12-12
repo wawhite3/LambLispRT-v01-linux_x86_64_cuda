@@ -1,0 +1,52 @@
+# lean-peripherals -- DROPS ONLY.  The hardware and feature payload NO test tier touches.
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-11-22
+#
+# THIS IS THE SHARED HALF OF WHAT USED TO BE ONE `perf-lean` FILE.  Splitting it is what lets each
+# test tier have its OWN image (owner, 2026-11-22: "each perf test is supposed to be tuned for best
+# results").  One `perf-lean` could only express "what a PERF leg does not need"; a tier that needs
+# a different subset -- gcpause wants the pause benches, conform wants LLIP so a suite can be
+# pushed to it -- had nothing to inherit and would have had to copy this list.  [P251] measured
+# scm/targets/ as 25 files expressing 14 distinct lists, several differing by one line stored as a
+# 58-line copy; a per-tier copy of these twelve drops is exactly that defect.
+#
+# EVERYTHING HERE IS `file-exists?`-GUARDED IN setup.scm, WHICH IS WHY DROPPING IT IS SAFE.
+# Checked line by line: Sonar 433, I2C 435, Wire 436, PCA9685 437, PCF8574 438, LCD1602 449,
+# base64 452, rsa 453, dh_groups 454, llip-auth 455, csv 456, bacnet 457.  An omitted file is
+# simply absent and setup.scm steps over it.
+#
+# WHAT IS DELIBERATELY *NOT* DROPPED HERE, because setup.scm loads it UNCONDITIONALLY and an
+# absent file fails the boot rather than being skipped:
+#     Compiler.scm Terminal.scm Lobs.scm Behaviors.scm Pins.scm Timers.scm ESP32.scm CommonIO.scm
+#     Buzzer.scm (423)  WiFi.scm (434)  WS2812.scm (439)  LightSensor.scm (448)  rxrs/*
+# Buzzer stays for a second reason: the startup beep is ONE 5 ms tone at 400 Hz, specified by the
+# owner 2026-09-25 as the board's readiness signal.
+#
+# THE MEASUREMENT THAT MOTIVATES IT, 2026-11-12 on esp32s3-n32r16-00.  A `--class citable` perf leg
+# boots the board TWICE PER INDEX -- 252 boots for a 126-index BC,NCG run -- and ~3 s of each
+# ~9.3 s boot loads drivers for hardware no benchmark touches:
+#     LCD1602.scm 1,825 ms   I2C.scm 238 ms   PCA9685 115 ms + 110 ms probing an absent device
+#     bacnet.scm 293 ms      csv, array, llip-auth, base64, rsa, dh_groups
+# At 252 boots that is ~13 minutes per leg spent initialising an LCD, an I2C bus, a servo driver
+# and a building-automation stack in order to time `fib-rec`.
+#
+# A DROP IS MATCHED ON THE LINE'S DESTINATION, AND FOR A BARE ENTRY THAT IS THE PATH AS WRITTEN --
+# `core/LCD1602.scm`, NOT `LCD1602.scm`.  The matcher is `d="${line##*->}"`, which for an entry with
+# no `->` returns the whole line.  Written with basenames first, the original file dropped NOTHING
+# and the lean image came out byte-identical to the full one, with the drop list sitting here
+# looking applied.  So a `file: tests/ll_tests/x.scm -> ll_tests/x.scm` entry is dropped by its
+# RIGHT-HAND side.  NO TRAILING `#` COMMENT ON ANY LINE, and especially not on a `-` line: the
+# parser takes the rest of the line as the path, so the drop silently matches nothing.
+
+-core/Sonar.scm
+-core/I2C.scm
+-core/Wire.scm
+-core/PCA9685.scm
+-core/PCF8574.scm
+-core/LCD1602.scm
+-features/base64.scm
+-features/rsa.scm
+-features/dh_groups.scm
+-features/llip-auth.scm
+-features/csv.scm
+-features/bacnet.scm

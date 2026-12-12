@@ -1,0 +1,35 @@
+# perf-lean -- DROPS ONLY.  The PERF tier's image: peripherals, LLIP and the non-perf benches out.
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-11-12
+#
+# REWRITTEN 2026-11-22 to inherit `lean-peripherals` instead of carrying its twelve drops inline.
+# The net drop set is UNCHANGED -- verified by expanding all three existing `-perf` targets before
+# and after and diffing the entry lists, which came out identical.  Read that as the contract: this
+# file may be reorganised, and the three images it feeds may not change silently.
+#
+# WHAT THIS FILE OWNS, as against the shared base:
+#   * LLIP goes.  A perf leg is driven over the serial REPL and pushes no files, so the resident
+#     receiver and file server are dead weight in this image.  Both are `file-exists?`-guarded in
+#     setup.scm -- llip-serial at line 447, llip-server at 814 -- so an absent file is stepped
+#     over rather than fatal.  `conform-lean` KEEPS them; see that file for why.
+#   * THE BENCHES OF OTHER TIERS GO.  gc-pause-bench, pause_bench and ncg-fusion-probe are separate
+#     tests with their own legs; they are in a board manifest only because a board ships ONE image
+#     for every test.  That is the thing this arrangement exists to stop.
+#
+# WHAT A PERF LEG ACTUALLY NEEDS, so a future drop cannot take it: `ll_tests/bench-runner.scm`,
+# which itself does `(load "/ll_tests/benchmarks.scm" 0)` at its line 36.  Both or neither.
+# [B1027] added a refusal that names the board manifest when the runner is missing, so a removal
+# fails at the start of a leg rather than 11 minutes in with `ERROR 0/42`.
+#
+# AND READ THE WARNING AT `W3_PERF_LEAN_FS` IN w3_test.sh BEFORE PUBLISHING A NUMBER FROM THIS
+# IMAGE.  A stripped filesystem changes which modules are resident and therefore the heap the
+# benchmark runs against, so a lean-image figure and a shipping-image figure are DIFFERENT
+# EXPERIMENTS and must not share an axis.  The variant is off by default for that reason.
+
+extends: lean-peripherals
+
+-features/llip-serial.scm
+-tools/llip-server.scm
+-ll_tests/gc-pause-bench.scm
+-ll_tests/pause_bench.scm
+-ll_tests/ncg-fusion-probe.scm

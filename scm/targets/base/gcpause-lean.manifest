@@ -1,0 +1,25 @@
+# gcpause-lean -- DROPS ONLY.  The GCPAUSE tier's image: the pause benches stay, the perf ones go.
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-11-22
+#
+# The mirror image of `perf-lean`, and the reason the two cannot be one file: a gcpause leg loads
+# `ll_tests/gc-pause-bench.scm` (w3_test.sh ~line 8064) and nothing else from ll_tests, while a
+# perf leg loads `bench-runner.scm` + `benchmarks.scm` and nothing else.  Each tier's image
+# therefore drops the OTHER tier's benches -- which is what "each perf test is tuned for best
+# results" means in staging terms (owner, 2026-11-22).
+#
+# `gc-pause-bench.scm` LOADS NOTHING -- checked, it has no `(load ...)` of its own -- so it is safe
+# to carry alone.  `pause_bench.scm` is kept beside it: it also loads nothing, it is ~1 block, and
+# the two are named as a pair wherever this tier is described.
+#
+# LLIP goes for the same reason as in perf-lean: the leg is driven over the serial REPL and pushes
+# no files.  Both halves are `file-exists?`-guarded in setup.scm -- llip-serial at line 447,
+# llip-server at 814 -- so an absent file is stepped over rather than fatal.
+
+extends: lean-peripherals
+
+-features/llip-serial.scm
+-tools/llip-server.scm
+-ll_tests/bench-runner.scm
+-ll_tests/benchmarks.scm
+-ll_tests/ncg-fusion-probe.scm

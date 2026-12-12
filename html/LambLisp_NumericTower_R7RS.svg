@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560">
+<rect width="760" height="560" fill="#ffffff"/>
+<defs>
+<marker id="arrx" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#1a6633"/></marker>
+<marker id="arrn" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#9a5b00"/></marker>
+<marker id="arrb" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#00468c"/></marker>
+</defs>
+<text x="380" y="36" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="#00468c">The R7RS numeric tower</text>
+<text x="380" y="60" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="normal" font-style="italic" fill="#445566">R7RS asks TWO independent questions about a number.  The first is which nested</text>
+<text x="380" y="81" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="normal" font-style="italic" fill="#445566">set it belongs to; exactness, on the right, is the second and is not part of it.</text>
+<rect x="36" y="104" width="408" height="290" rx="6" fill="#e8f1fb" stroke="#00468c" stroke-width="1.6"/>
+<text x="50" y="127" text-anchor="start" font-family="Courier New, Courier, monospace" font-size="16" font-weight="bold" font-style="normal" fill="#00468c">number?  =  complex?</text>
+<text x="430" y="127" text-anchor="end" font-family="Courier New, Courier, monospace" font-size="15" font-weight="normal" font-style="normal" fill="#445566">3+4i</text>
+<rect x="58" y="138" width="364" height="222" rx="6" fill="#dae8f6" stroke="#00468c" stroke-width="1.6"/>
+<text x="72" y="161" text-anchor="start" font-family="Courier New, Courier, monospace" font-size="16" font-weight="bold" font-style="normal" fill="#00468c">real?</text>
+<text x="408" y="161" text-anchor="end" font-family="Courier New, Courier, monospace" font-size="15" font-weight="normal" font-style="normal" fill="#445566">-1.5   +inf.0</text>
+<rect x="80" y="172" width="320" height="154" rx="6" fill="#cbdff1" stroke="#00468c" stroke-width="1.6"/>
+<text x="94" y="195" text-anchor="start" font-family="Courier New, Courier, monospace" font-size="16" font-weight="bold" font-style="normal" fill="#00468c">rational?</text>
+<text x="386" y="195" text-anchor="end" font-family="Courier New, Courier, monospace" font-size="15" font-weight="normal" font-style="normal" fill="#445566">1/2   0.5</text>
+<rect x="102" y="206" width="276" height="86" rx="6" fill="#bbd5ec" stroke="#00468c" stroke-width="1.6"/>
+<text x="116" y="229" text-anchor="start" font-family="Courier New, Courier, monospace" font-size="16" font-weight="bold" font-style="normal" fill="#00468c">integer?</text>
+<text x="364" y="229" text-anchor="end" font-family="Courier New, Courier, monospace" font-size="15" font-weight="normal" font-style="normal" fill="#445566">2   2.0</text>
+<text x="240" y="418" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#667788">a value in one band is in every band outside it</text>
+<rect x="468" y="104" width="256" height="290" rx="6" fill="#fbf7ee" stroke="#9a5b00" stroke-width="1.6"/>
+<text x="596" y="130" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="bold" font-style="normal" fill="#9a5b00">EXACTNESS</text>
+<text x="596" y="152" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#445566">a SECOND question, asked</text>
+<text x="596" y="170" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#445566">independently of the band</text>
+<rect x="484" y="190" width="224" height="64" rx="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1.4"/>
+<text x="596" y="216" text-anchor="middle" font-family="Courier New, Courier, monospace" font-size="17" font-weight="bold" font-style="normal" fill="#223344">exact?</text>
+<text x="596" y="238" text-anchor="middle" font-family="Courier New, Courier, monospace" font-size="15" font-weight="normal" font-style="normal" fill="#445566">2    1/2</text>
+<rect x="484" y="272" width="224" height="64" rx="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1.4"/>
+<text x="596" y="298" text-anchor="middle" font-family="Courier New, Courier, monospace" font-size="17" font-weight="bold" font-style="normal" fill="#223344">inexact?</text>
+<text x="596" y="320" text-anchor="middle" font-family="Courier New, Courier, monospace" font-size="15" font-weight="normal" font-style="normal" fill="#445566">2.0  0.5  3+4i</text>
+<text x="596" y="380" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="normal" font-style="italic" fill="#667788">EVERY band holds both kinds</text>
+<rect x="36" y="434" width="688" height="106" rx="6" fill="#f3f6fa" stroke="#8899aa" stroke-width="1.4"/>
+<text x="380" y="460" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#00468c">HOW THE TWO QUESTIONS MEET</text>
+<text x="380" y="484" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="normal" font-style="normal" fill="#445566">All arguments exact  -&gt;  an exact result wherever the mathematical value is exact.</text>
+<text x="380" y="503" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="normal" font-style="normal" fill="#445566">Any argument inexact  -&gt;  an inexact result.  R7RS allows a provable exception, so</text>
+<text x="380" y="522" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="normal" font-style="normal" fill="#445566">(* 0 1.5) may be exact 0.  LambLisp answers 0.0, Chez answers 0; both conform.</text>
+</svg>

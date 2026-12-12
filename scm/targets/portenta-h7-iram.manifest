@@ -1,0 +1,32 @@
+# Copyright 2026 by Frobenius Norm LLC 2026-12-10
+# [P335] Portenta H7, M7 core, on-chip SRAM only.  The host list, minus what does not fit or does not
+# apply here: test files arrive over LLIP at test time, as on every board, and there is no network
+# driver yet.  The image is carried inside the firmware (zephyr/fs_seed.cpp), so its size is flash.
+extends: host
+-ll_tests
+-ll_tests/gabriel
+-features/Cuda.scm
+-features/Ros.scm
+-demos/demo-sandbox.scm
+-demos/demo-supervisor.scm
+-demos/demo-telemetry.scm
+-demos/Music.scm
+-demos/Personality.scm
+-tools/ncg_iota_bench.scm
+-features/ros-cdr.scm
+-features/ros-cdr-types.scm
+-features/ros-rtps.scm
+-features/ros-zenoh.scm
+-features/ros-zenoh-session.scm
+-ros-zenoh-board.scm
+-features/enip-client.scm
+-features/mqtt-client.scm
+-features/bacnet.scm
+-features/nettime.scm
+-tools/llip-client.scm
+features/llip-serial.scm
+file: tests/ll_tests/bench-runner.scm -> ll_tests/bench-runner.scm
+file: tests/ll_tests/benchmarks.scm   -> ll_tests/benchmarks.scm
+file: vendor/gabriel/puzzle.scm       -> ll_tests/gabriel/puzzle.scm
+file: vendor/gabriel/browse.scm       -> ll_tests/gabriel/browse.scm
+file: vendor/gabriel/triangl.scm      -> ll_tests/gabriel/triangl.scm

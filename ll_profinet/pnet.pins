@@ -1,0 +1,24 @@
+# Copyright 2026 by Frobenius Norm LLC 2026-12-09
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# The upstream revisions `fetch.sh` uses.  ONE copy, read by the script -- not
+# repeated in build.sh or the README, because two copies of a revision is the
+# hand-maintained-second-copy defect and the stale one is what gets believed.
+#
+# KNOWN_GOOD is the pair this pnal port and option set were WRITTEN against: the
+# tips of both repositories on 2026-08-22, the day build.sh was written.  It is the
+# fallback, not the default -- fetch.sh tries LATEST first.  [B1269]
+
+PNET_URL=https://github.com/rtlabs-com/p-net.git
+OSAL_URL=https://github.com/rtlabs-com/osal.git
+
+# HEAD, not a branch NAME.  p-net's default branch is `public` and osal's is
+# `master`; neither is `main`, and a wrong name made the latest arm fail at CHECKOUT
+# while the script reported "does not build" -- a false conclusion about untested
+# code.  `origin/HEAD` is whatever upstream says its default is, so a rename by them
+# cannot turn into a wrong claim by us.
+PNET_LATEST=HEAD
+OSAL_LATEST=HEAD
+
+PNET_KNOWN_GOOD=ca4f37c5d66b5378a8cf9349b9084df0612043da   # 2026-06-15, p-net tip on 2026-08-22
+OSAL_KNOWN_GOOD=5ec7b7e1b2563ac062aec0cdc5e33a931de592a2   # 2026-08-14, osal tip on 2026-08-22

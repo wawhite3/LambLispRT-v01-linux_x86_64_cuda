@@ -1,0 +1,73 @@
+# Waveshare ESP32-S3-Touch-AMOLED-2.06 watch (32MB quad flash / 8MB embedded PSRAM), first bring-up
+# 2026-11-20: boot LambLisp to LL=> over native USB-Serial/JTAG.  Core runtime only -- the
+# S3-EYE's set without its camera files.  Own pin map: boards/pins/waveshare-esp32-watch.scm.
+core/setup.scm
+core/Compiler.scm
+core/Lobs.scm
+core/Behaviors.scm
+core/Terminal.scm
+file: boards/pins/waveshare-esp32-watch.scm -> Pins.scm
+core/Timers.scm
+core/ESP32.scm
+core/CommonIO.scm
+core/I2C.scm
+core/Wire.scm
+core/Buzzer.scm
+core/WiFi.scm
+core/WS2812.scm
+core/LightSensor.scm
+core/array.scm
+features/llip-serial.scm
+# [P333] item 6: the SNTP client, on every LL_WIFI target.  A board has no battery-backed clock, so
+# [B170]'s fail-closed certificate check cannot pass until something sets it -- and in the field
+# there is no test harness to write net_test_time.  NOT AUTO-LOADED: setup.scm loads a fixed list
+# and this is not in it, so it costs filesystem space and nothing else until something calls
+# `(load "nettime.scm")`.  Wiring `nettime-tick!` into a board's idle hook is a per-board decision
+# and is NOT done here; the aitrip setup is the one example.
+features/nettime.scm
+features/enip-client.scm
+features/mqtt-client.scm
+tools/llip-server.scm
+rxrs/rxrs.scm
+rxrs/rxrs_cxr.scm
+rxrs/rxrs_exceptions.scm
+rxrs/rxrs_continuations.scm
+rxrs/rxrs_promises.scm
+rxrs/rxrs_quasiquote.scm
+rxrs/rxrs_syntax.scm
+rxrs/rxrs_library.scm
+rxrs/rxrs_srfi.scm
+file: tests/ll_tests/bench-runner.scm -> ll_tests/bench-runner.scm
+file: tests/ll_tests/benchmarks.scm -> ll_tests/benchmarks.scm
+# [P261] vendored Gabriel benchmarks -- third-party, see vendor/gabriel/NOTICE.md
+file: vendor/gabriel/puzzle.scm -> ll_tests/gabriel/puzzle.scm
+file: vendor/gabriel/browse.scm -> ll_tests/gabriel/browse.scm
+file: vendor/gabriel/triangl.scm -> ll_tests/gabriel/triangl.scm
+file: tests/ll_tests/gc-pause-bench.scm -> ll_tests/gc-pause-bench.scm
+file: tests/ll_tests/ncg-fusion-probe.scm -> ll_tests/ncg-fusion-probe.scm
+# [P331] W4 -- the ROS 2 wire protocol, staged so this board can be a ROS node.  INERT until
+# something calls (load "ros-rtps.scm"): setup.scm loads a fixed list and these are not in it, so
+# unloaded they cost filesystem space only (~89 KB comment-stripped).  Loading all three costs
+# 18,672 cells, measured in [P331] 4d.  This board is here because it is the one that associates to
+# JetsonWiFi, which bridges to the 10.42.0.0/24 segment the host and the Jetson share.
+features/ros-cdr.scm
+features/ros-cdr-types.scm
+features/ros-rtps.scm
+file: tests/ll_tests/ros-rtps-fixtures.scm -> ll_tests/ros-rtps-fixtures.scm
+file: tests/ll_tests/rtps-pl-cost.scm -> ll_tests/rtps-pl-cost.scm
+features/ros-zenoh.scm
+features/ros-zenoh-session.scm
+file: tests/ll_tests/ros-zenoh-board.scm -> ros-zenoh-board.scm
+# The board-side publisher/subscriber itself, staged rather than pushed: LLIP's serial handshake
+# needs `llt` from features/llip-serial.scm, which setup.scm does NOT load, so a push depends on a
+# file being loaded that nothing loads.  Staging it removes that dependency and makes the run
+# repeatable -- `w3 uploadfs` puts it there, every time, from the source of truth.
+file: tests/ll_tests/ros-board-pub.scm -> ros-board-pub.scm
+
+runtime-defaults/Settings.scm
+optional: runtime-defaults/net-test-ca.pem -> net-test-ca.pem
+optional: runtime-defaults/net-test-mtls.scm -> net-test-mtls.scm
+optional: runtime-defaults/llip-test-privkey.scm -> llip-test-privkey.scm
+optional: runtime-defaults/llip-test-pubkey.scm -> llip-test-pubkey.scm
+optional: runtime-defaults/Settings-local.scm.bench -> Settings-local.scm
+runtime-defaults/Settings-Lamb.scm

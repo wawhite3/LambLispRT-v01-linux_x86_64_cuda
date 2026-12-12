@@ -1,0 +1,102 @@
+# Copyright 2026 by Frobenius Norm LLC 2026-12-09
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# OUR values for p-net's compile-time options.  `build.sh` substitutes these into
+# p-net's OWN `pnet_options.h.in` and refuses if that template asks for a name this
+# file does not answer.  [B1269]
+#
+# WHY THIS FILE REPLACED A HAND-WRITTEN `pnet_options.h.example`.  The example was a
+# full COPY of the header, so it had to track every option upstream added, removed or
+# renamed -- and it silently did not.  Measured 2026-12-09 against p-net 67301c5: it
+# was missing 6 of the template's placeholders, missing 7 option macros the sources
+# test with `#if`, carried ~5 defines upstream no longer has, and DEFINED
+# `PNET_MAX_AR`, which upstream now DERIVES in `pnet_api.h` as
+# `(PNET_MAX_IO_AR + PNET_MAX_DA_AR)`.  A values file cannot drift that way: the
+# SHAPE comes from the pinned upstream template and only the NUMBERS are ours.
+#
+# VALUES ARE IN PLACEHOLDER FORM, NOT FINAL MACRO TEXT.  The template writes
+# `#define PNET_LOG (LOG_STATE_@PNET_LOG@)`, so the value here is `ON`, not
+# `(LOG_STATE_ON)` -- the latter generates `(LOG_STATE_(LOG_STATE_ON))`, which
+# compiles nowhere near the point of the mistake.  build.sh checks for that.
+
+# -- sizes.  These control memory use, "sometimes in complicated ways" (upstream).
+# PNET_MAX_IO_AR replaces the old PNET_MAX_AR=2 for I/O connections; upstream's own
+# comment says the Automated RT Tester (the certification tool) uses 2, so 2 is the
+# value a conformance run needs.  DA_AR is Device Access, used for read/write without
+# an I/O connection: 1.  PNET_MAX_AR is NOT set here -- upstream derives it.
+PNET_MAX_IO_AR=2
+PNET_MAX_DA_AR=1
+PNET_MAX_AR_SET=1
+PNET_MAX_AR_SET_SIZE=1
+PNET_MAX_API=1
+PNET_MAX_CR=2
+PNET_MAX_SLOTS=5
+PNET_MAX_SUBSLOTS=3
+PNET_MAX_DFP_IOCR=2
+PNET_MAX_PHYSICAL_PORTS=1
+PNET_MAX_LOG_BOOK_ENTRIES=16
+PNET_MAX_ALARMS=3
+PNET_MAX_ALARM_PAYLOAD_DATA_SIZE=1024
+PNET_MAX_DIAG_ITEMS=200
+PNET_MAX_DIAG_MANUF_DATA_SIZE=256
+PNET_MAX_MC_CR=1
+PNET_MAX_AR_VENDOR_BLOCKS=1
+PNET_MAX_AR_VENDOR_BLOCK_DATA_LENGTH=512
+PNET_MAX_SESSION_BUFFER_SIZE=4500
+PNET_MAX_DIRECTORYPATH_SIZE=240
+PNET_MAX_FILENAME_SIZE=80
+PNET_MAX_PORT_DESCRIPTION_SIZE=256
+# Min redundancy data hold time, ms; upstream says the range is [3, 200].  Inert while
+# PNET_OPTION_SR is 0, which it is below -- set to the permissive end deliberately so
+# turning SR on later does not also change this.
+PNET_MIN_RDHT=3
+
+# -- needed by the KNOWN-GOOD revision and GONE from upstream's tip.  This file is
+# deliberately a SUPERSET: a value nothing asks for is simply unused, so one file
+# answers both the known-good revision and the latest, and `fetch.sh` can try either.
+# PNET_MAX_AR is a SETTING at ca4f37c and a DERIVED macro at 67301c5 and later
+# (`pnet_api.h`: PNET_MAX_IO_AR + PNET_MAX_DA_AR), which is why it must not be
+# emitted unless the template asks for it -- build.sh emits only what is asked.
+PNET_MAX_AR=2
+PNET_MAX_MAN_SPECIFIC_FAST_STARTUP_DATA_LENGTH=512
+PNET_OPTION_FAST_STARTUP=0
+PNET_OPTION_RS=0
+PNET_OPTION_SRL=0
+
+# -- logging.  Suffixes, not macro text: LOG_LEVEL_<x> and LOG_STATE_<x>.
+LOG_LEVEL=WARNING
+PNET_LOG=ON
+PF_ETH_LOG=ON
+PF_LLDP_LOG=ON
+PF_SNMP_LOG=ON
+PF_CPM_LOG=ON
+PF_PPM_LOG=ON
+PF_DCP_LOG=ON
+PF_RPC_LOG=ON
+PF_ALARM_LOG=ON
+PF_AL_BUF_LOG=ON
+PF_PNAL_LOG=ON
+PF_MRP_LOG=ON
+
+# -- feature options.  NOT in upstream's template: the sources test them with `#if`,
+# and upstream's build supplies them from CMake, which this distribution has none of.
+# An UNDEFINED one evaluates to 0, so a missing line here disables a feature SILENTLY
+# -- which is exactly what had happened to the seven marked [added 2026-12-09].
+# build.sh reports any option the sources reference that this file does not answer.
+PNET_OPTION_IR=1
+PNET_OPTION_SR=0
+PNET_OPTION_DR=0
+PNET_OPTION_REDUNDANCY=0
+PNET_OPTION_AR_VENDOR_BLOCKS=0
+PNET_OPTION_MC_CR=0
+PNET_OPTION_SNMP=0
+PNET_OPTION_PARAMETER_SERVER=0
+PNET_OPTION_DRIVER_ENABLE=0
+PNET_USE_ATOMICS=0
+PNET_OPTION_MRP=0                           # [added 2026-12-09]
+PNET_OPTION_SHARED_DEVICE=0                 # [added 2026-12-09]
+PNET_OPTION_MC_PRUNING=0                    # [added 2026-12-09]
+PNET_OPTION_DATA_INVALID_ON_BACKUP_AR=0     # [added 2026-12-09]
+PNET_OPTION_SECURITY_LEVEL_1=0              # [added 2026-12-09]
+PNET_OPTION_DRIVER_LAN9662=0                # [added 2026-12-09] Microchip LAN9662 switch
+PNET_OPTION_LAN9662_SHOW_RTE_INFO=0         # [added 2026-12-09]
