@@ -1,0 +1,5 @@
+# Copyright 2026 by Frobenius Norm LLC 2026-12-13
+# [P335] The Portenta with its SDRAM: the same file list as portenta-h7-iram.
+extends: portenta-h7-iram
+# the SDRAM holds the pool; the -iram limits on it do not apply here
+file: runtime-defaults/Settings-Lamb.scm -> Settings-Lamb.scm

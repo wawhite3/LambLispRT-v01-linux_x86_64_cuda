@@ -1,0 +1,14 @@
+# Freenove-4WD-Car-Kit-ESP32-rover -- the ROVER application: drive on motors and sonar.
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-12-12 18:50:00
+#
+# The board's everyday list plus the rover stack, which is not in the everyday image (owner,
+# 2026-12-12: "demos ... are optional"; "if the app is to rove using motors and sonar, use that
+# config").  Stage it with W3_MANIFEST_VARIANT=rover.
+#   rover.scm      the control loop: LED status vocabulary, the six-step tick, the safety latch
+#   rover-map.scm  roam-and-map: obstacle avoidance plus an occupancy bitmap
+#   hud-car.scm    the vehicle half of the mini-HUD (frames + sonar/drive telemetry to a panel)
+extends: Freenove-4WD-Car-Kit-ESP32
+demos/rover.scm
+demos/rover-map.scm
+demos/hud-car.scm

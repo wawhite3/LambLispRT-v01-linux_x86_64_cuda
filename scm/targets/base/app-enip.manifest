@@ -1,0 +1,7 @@
+# app-enip -- the ENIP application, on any board: the board's own list plus the ENIP client.
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-12-12 18:40:00
+#
+# The client is not in any board's everyday image (owner, 2026-12-12: "dont flash enip unless there
+# is an enip app").  Every enip test (enip-frame, ...) is that application, so its runs stage this.
+features/enip-client.scm

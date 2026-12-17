@@ -1,0 +1,15 @@
+# linux_x86_64_cuda -- the CUDA host variant's OWN ship-list.
+#
+# SEPARATED FROM linux_x86_64.manifest 2026-12-15, by owner decision, in the same round as the two
+# N8R2 units.  From 2026-09-09 until then this path was a SYMLINK to that file, so the two variants
+# were one list and could not disagree.
+#
+# THE CONSEQUENCE TO KNOW: they are two lists now, and nothing makes them agree.  A file wanted on
+# both hosts has to be added to BOTH.  The bodies were identical at separation.
+#
+# The GC-reproduction history of this filesystem -- the 2026-08-04 cuda package binary that
+# segfaulted 10/10 during startup on the FS this one replaced -- is recorded in the header of
+# linux_x86_64.manifest and is NOT copied here: it is a 14-line account, and a second copy is the
+# one that goes stale.
+extends: host
+features/llip-vision.scm

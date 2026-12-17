@@ -1,0 +1,34 @@
+# conform-lean -- DROPS ONLY.  The CORRECTNESS tiers' image: every bench out, LLIP KEPT.
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-11-22
+#
+# FOR conform / subsystem / extend / smoke, WHICH ARRIVE OVER LLIP RATHER THAN RIDING THE IMAGE.
+# `_w3_run_correct_esp32` stages "runtime + ONLY this test_id's files, uploadfs, reboot, THEN load
+# the runner", so the suite is pushed to the board and the resident copy is never read.  The image's
+# only job for these tiers is to BOOT and to ACCEPT A PUSH.
+#
+# SO LLIP IS KEPT AND THAT IS THE WHOLE POINT OF A SEPARATE FILE.  `perf-lean` drops
+# features/llip-serial.scm and tools/llip-server.scm, which for a correctness tier would remove the
+# mechanism the tier depends on.  The two halves are not interchangeable: llip-serial.scm is the
+# resident receiver that accepts a serial session; llip-server.scm serves the file operations
+# inside it.  Drop either and `w3 test stage` pushes to a board that cannot answer.
+#
+# WHY IT EXISTS AT ALL -- [B1120], measured 2026-11-21 on Freenove-4WD-Car-Kit-ESP32:
+#     storage partition                        524,288 B
+#     shipped runtime FS, clean                385,024 B   <- Platform.fs-used
+#     free                                     139,264 B
+#     conform tier, 4 KB-blocked               233,472 B   -> SHORT by ~94 KB
+# The tier could not be staged at all: `w3 test stage` landed two of five files and refused.  With
+# the benches and peripherals out, the same partition has room for it with spare.  READ THE FIT
+# LINE `w3 make assemble` prints after staging -- it is measured, and a figure typed here is not.
+#
+# EVERY BENCH GOES.  A correctness tier loads none of them, and on a 4 MB part they are the
+# difference between a tier that stages and a tier that refuses.
+
+extends: lean-peripherals
+
+-ll_tests/bench-runner.scm
+-ll_tests/benchmarks.scm
+-ll_tests/gc-pause-bench.scm
+-ll_tests/pause_bench.scm
+-ll_tests/ncg-fusion-probe.scm

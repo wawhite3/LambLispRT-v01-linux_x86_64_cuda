@@ -1,0 +1,24 @@
+# app-camera -- the CAMERA application, on any board with a camera: the board's own list plus the
+# loop that sends its pictures to demos/camera-watch.scm.  [P358]
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-12-16 21:30:00
+#
+# Stage it with W3_MANIFEST_VARIANT=camera.  setup.scm starts camera-send.scm where it is present,
+# so a board staged this way sends from boot, and no other image contains the file.
+features/llip-vision.scm
+demos/hud-car.scm
+features/camera-send.scm
+file: runtime-defaults/Settings-env.camera.scm -> Settings-env.scm
+# Test and benchmark files a board's own list may carry; this application runs none of them.
+-ll_tests/bench-runner.scm
+-ll_tests/benchmarks.scm
+-ll_tests/gc-pause-bench.scm
+-ll_tests/watcher-tests.scm
+-ll_tests/gabriel/puzzle.scm
+-ll_tests/gabriel/browse.scm
+-ll_tests/gabriel/triangl.scm
+-ll_tests/upy_perf_bench/pystone.scm
+-ll_tests/upy_perf_bench/nqueens.scm
+-ll_tests/upy_perf_bench/fannkuch.scm
+-ll_tests/upy_perf_bench/pidigits.scm
+-ll_tests/upy_perf_bench/hexiom.scm
