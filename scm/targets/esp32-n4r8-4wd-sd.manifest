@@ -1,0 +1,67 @@
+# Copyright 2026 by Frobenius Norm LLC 2026-11-21
+#
+# esp32-n4r8-4wd-sd -- the 4WD car as an SD-CARD TEST TARGET.  NOT a product; deliverable:false.
+#
+# WHY: [B1120].  This part's `storage` partition is 524,288 B and the stock 4WD runtime FS occupies
+# 385,024 B of it, leaving 139,264 B measured on the board -- against a `conform` tier of 219,642 B
+# and a `subsystem` tier of 462,848 B, which does not fit even on an empty partition.  The suite
+# goes on the card instead.
+#
+# WHAT SD TAKES, AND WHY THIS LIST IS LONGER THAN Freenove-ESP32-WROVER-sd's.  The SD host on the
+# classic ESP32 is SOC_SDMMC_USE_IOMUX: CLK 14 / CMD 15 / DAT0 2, not routable, the same on both
+# boards.  But the two pin maps give 13 and 15 opposite jobs --
+#     4WD     i2c (13,14)   sonar (12,15)
+#     WROVER  i2c (14,15)   sonar (12,13)
+# -- so SD takes both I2C pins on the WROVER and leaves its sonar alone, while HERE it takes SCL,
+# sonar-echo AND the buzzer.  That is wiring, not inconsistency: the 4WD's sonar is on the car's PCB
+# and cannot move; the WROVER's sonar pins describe no attached sensor (owner, 2026-11-21) and were
+# moved to 13 precisely to clear SD.
+#
+# AND THE BOARD SETUP FILE GOES TOO -- the one removal WROVER-sd did not need.
+# boards/setup-Freenove-4WD-Car-Kit-ESP32.scm installs Sonar.loop, Motor.loop and a guard-dog that
+# DRIVES the car.  With those bindings gone it would panic at boot on an unbound symbol; its own
+# header records the S3-EYE doing exactly that.  Without it the board comes up on the default idle
+# loop in core/setup.scm, like the S3 devkit -- the right shape for a test target.
+# features/llip-serial.scm is INDEPENDENT of that file and is kept, so LLIP staging still works.
+#
+# THE INHERITED PIN MAP STILL NAMES pins-i2c, pins-sonar AND pin-buzzer, and those entries are now
+# INERT rather than wrong-by-omission: no driver reads them here, and the SD host takes its pins from
+# the silicon, not from Pins.scm.  Kept rather than forked, following the WROVER-sd precedent (owner,
+# 2026-10-07): a separate map would be a second copy of a wiring fact that has not changed.
+# NO TRAILING `#` COMMENT ON ANY LINE OF A MANIFEST, AND ESPECIALLY NOT ON A `-` LINE.
+# The parser takes the rest of the line as the PATH, so `-core/PCA9685.scm   # why` matches
+# nothing, drops nothing and says nothing -- measured here 2026-11-21: three of fourteen
+# removals silently did not fire and the staged image still carried the drivers.  On THIS env
+# that is the exact corruption it exists to prevent: a driver left loaded on a pin the SD host
+# owns.  Put the reason on its own comment line ABOVE the entry, as below.
+
+extends: Freenove-4WD-Car-Kit-ESP32
+
+# --- gone with the I2C bus (SD owns GPIO 14 = SCL0) ---
+-core/I2C.scm
+-core/Wire.scm
+# core/PCA9685.scm is the MOTOR DRIVER -- this build cannot drive the car.
+-core/PCA9685.scm
+# core/PCF8574.scm is a GPIO expander, also on the bus.
+-core/PCF8574.scm
+# core/LCD1602.scm is an I2C device and falls with the bus.
+-core/LCD1602.scm
+
+# --- gone with sonar (SD owns GPIO 15 = sonar echo) ---
+-core/Sonar.scm
+-features/sonar-flash.scm
+-tests/ll_tests/sonar-bench.scm
+-tests/ll_tests/sonar-noecho-width.scm
+
+# --- gone with the buzzer (SD owns GPIO 2 = DAT0) ---
+-core/Buzzer.scm
+
+# --- missions that need motors, sonar or drive telemetry ---
+-demos/hud-car.scm
+-demos/rover.scm
+-demos/rover-map.scm
+-boards/setup-Freenove-4WD-Car-Kit-ESP32.scm
+
+# --- what the card is for ---
+features/sd-recorder.scm
+file: tests/ll_tests/sd-recorder-cost.scm -> ll_tests/sd-recorder-cost.scm

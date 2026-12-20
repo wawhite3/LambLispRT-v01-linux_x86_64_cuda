@@ -1,0 +1,11 @@
+# app-gcpause -- the gcpause application, on any board without a -gcpause manifest of its own: the
+# board's list, lean (base/gcpause-lean.manifest), plus the pause benchmarks.
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-12-13 14:05:00
+#
+# The filesystem is set by the board's application, not the board (owner, 2026-12-12), so every
+# gcpause run stages this.  A board whose list already carries a pause file gets it once.
+extends: gcpause-lean
+
+file: tests/ll_tests/gc-pause-bench.scm   -> ll_tests/gc-pause-bench.scm
+file: tests/ll_tests/pause_bench.scm      -> ll_tests/pause_bench.scm

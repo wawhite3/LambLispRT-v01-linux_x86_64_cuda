@@ -1,0 +1,20 @@
+# app-perf -- the perf application, on any board without a -perf manifest of its own: the board's
+# list, lean (base/perf-lean.manifest: no drivers a benchmark never touches), plus the benchmarks.
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-12-13 14:05:00
+#
+# The filesystem is set by the board's application, not the board (owner, 2026-12-12), so every
+# perf run stages this.  A board whose list already carries a benchmark file gets it once.
+extends: perf-lean
+
+file: tests/ll_tests/bench-runner.scm     -> ll_tests/bench-runner.scm
+file: tests/ll_tests/benchmarks.scm       -> ll_tests/benchmarks.scm
+file: vendor/gabriel/puzzle.scm -> ll_tests/gabriel/puzzle.scm
+file: vendor/gabriel/browse.scm -> ll_tests/gabriel/browse.scm
+file: vendor/gabriel/triangl.scm -> ll_tests/gabriel/triangl.scm
+# [B1358] MicroPython's perf_bench programs in Scheme -- MIT, see vendor/upy_perf_bench/NOTICE.md
+file: vendor/upy_perf_bench/pystone.scm -> ll_tests/upy_perf_bench/pystone.scm
+file: vendor/upy_perf_bench/nqueens.scm -> ll_tests/upy_perf_bench/nqueens.scm
+file: vendor/upy_perf_bench/fannkuch.scm -> ll_tests/upy_perf_bench/fannkuch.scm
+file: vendor/upy_perf_bench/pidigits.scm -> ll_tests/upy_perf_bench/pidigits.scm
+file: vendor/upy_perf_bench/hexiom.scm -> ll_tests/upy_perf_bench/hexiom.scm

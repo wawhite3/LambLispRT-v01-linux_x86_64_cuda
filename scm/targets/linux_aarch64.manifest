@@ -1,0 +1,5 @@
+# Copyright 2026 by Frobenius Norm LLC 2026-12-01
+# linux_aarch64 (Jetson) -- linux_x86_64 minus Cuda.scm (the Jetson's GPU build is linux_aarch64_cuda).
+# Derived, not copied: the hand-kept list drifted and lost features/enip-client.scm.  [B1206]
+extends: linux_x86_64
+-features/Cuda.scm

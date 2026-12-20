@@ -1,0 +1,17 @@
+; Settings-Lamb.scm -- auto-written by the VM.  Reboot required.
+; boot_pending 1 means a boot was attempted with these values and did not finish.
+((cell_block_size . 0)
+ (gc_pool_target . 0)
+ (extension_block_size . 4096)
+ (max_cell_blocks . 0)
+ (ncg_frame_pool_size . 16)
+ (gc_persist . 1)
+ (va_list_max . 8192)
+ (gc_total_marked . 0)
+ (sint_in_iram . 1)
+ (rootstack_in_iram . 1)
+ (markstack_in_iram . 1)
+ (rootstack_max . 0)
+ (rootstack_init . 0)
+ (markstack_init . 0)
+ (boot_pending . 0))

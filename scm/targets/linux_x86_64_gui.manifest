@@ -1,0 +1,5 @@
+# Copyright 2026 by Frobenius Norm LLC 2026-12-13
+# linux_x86_64_gui -- the linux_x86_64 file set plus the desktop-window demos.  [P350]
+extends: host
+features/llip-vision.scm
+demos/node-board.scm

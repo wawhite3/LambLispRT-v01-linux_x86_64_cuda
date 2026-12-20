@@ -1,0 +1,5 @@
+;;; Copyright 2026 by Frobenius Norm LLC 2026-05-23 00:00:00
+((n_initial_blocks     . 1)
+ (gc_budget_ns         . 25000)
+ (gc_idle_deadline_ms  . 10)
+ (wifi                 . 0))

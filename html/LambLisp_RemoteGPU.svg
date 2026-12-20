@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330">
+<rect width="1000" height="330" fill="#ffffff"/>
+<defs><marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#00468c"/></marker><marker id="arrs" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto"><polygon points="9 0,0 3.5,9 7" fill="#00468c"/></marker></defs>
+<text x="500.0" y="32" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#00468c" text-anchor="middle" font-weight="bold">A GPU for a board that has none</text>
+<rect x="30" y="80" width="290" height="170" rx="6" fill="#d0e8ff" stroke="#00468c" stroke-width="1.6"/>
+<text x="175.0" y="102" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#00468c" text-anchor="middle" font-weight="bold">Board, no GPU</text>
+<text x="175.0" y="124" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">ESP32, or any LambLisp on the network</text>
+<text x="175.0" y="142" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">loads cuda-remote.scm</text>
+<text x="175.0" y="160" font-family="Courier New, Courier, monospace" font-size="12" fill="#0d1a2e" text-anchor="middle">(define-cuda (f x) ...)</text>
+<text x="175.0" y="178" font-family="Courier New, Courier, monospace" font-size="12" fill="#0d1a2e" text-anchor="middle">(cuda-launch! k out in)</text>
+<text x="175.0" y="196" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">kernels and GPU arrays</text>
+<text x="175.0" y="214" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">are handles here</text>
+<rect x="680" y="80" width="290" height="170" rx="6" fill="#d4f7d4" stroke="#00468c" stroke-width="1.6"/>
+<text x="825.0" y="102" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#00468c" text-anchor="middle" font-weight="bold">GPU host</text>
+<text x="825.0" y="124" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">Jetson, or Linux with CUDA</text>
+<text x="825.0" y="142" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">loads cuda-remote-server.scm</text>
+<text x="825.0" y="160" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">compiles each kernel</text>
+<text x="825.0" y="178" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">from its source,</text>
+<text x="825.0" y="196" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">keeps the GPU arrays,</text>
+<text x="825.0" y="214" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">frees them when the board does</text>
+<text x="500" y="112" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#00468c" text-anchor="middle" font-weight="bold">LLIP, one TCP connection</text>
+<line x1="326" y1="140" x2="674" y2="140" stroke="#00468c" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="500" y="132" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#0d1a2e" text-anchor="middle">kernel source · global numbers it reads · input arrays</text>
+<line x1="674" y1="196" x2="326" y2="196" stroke="#00468c" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="500" y="188" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#0d1a2e" text-anchor="middle">output arrays · results · errors</text>
+<text x="500" y="226" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#8899aa" text-anchor="middle" font-style="italic">a GPU array made on the board stays on the host:</text>
+<text x="500" y="242" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#8899aa" text-anchor="middle" font-style="italic">only its handle travels</text>
+<text x="500.0" y="290" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8899aa" text-anchor="middle" font-style="italic">The board calls the same cuda- procedures as the GPU host.  (cuda-remote-poll) in its loop</text>
+<text x="500.0" y="308" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8899aa" text-anchor="middle" font-style="italic">keeps the link alive, frees what its collector found unreachable, and delivers asynchronous results.</text>
+</svg>

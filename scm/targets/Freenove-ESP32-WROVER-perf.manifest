@@ -1,0 +1,25 @@
+# Freenove-ESP32-WROVER-perf -- the PERF leg's image: bench-runner + benchmarks, nothing else from ll_tests.
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-11-22
+#
+# The board's own ship list MINUS what this tier does not run.  See base/perf-lean.manifest for
+# what comes out and why each drop is safe, and base/lean-peripherals.manifest for the shared
+# hardware payload and the boot-time measurement behind it.
+#
+# INHERITING RATHER THAN COPYING IS THE POINT.  [P251] measured scm/targets/ as 25 files
+# expressing 14 distinct lists, several differing by one line stored as a 58-line copy.  A change
+# to Freenove-ESP32-WROVER.manifest reaches this image automatically.
+#
+# SELECTED BY `W3_MANIFEST_VARIANT=perf`, which stages this list to data_staged/Freenove-ESP32-WROVER/ --
+# the SAME directory as the full list, overwriting it.  That is the mechanism's actual behaviour
+# (w3_make.sh, w3_assemble), and it is why `w3_make_release_one` REFUSES to cut a package while
+# any variant is set: a customer filesystem silently missing these modules would boot, pass a
+# smoke test, and fail at the customer on a documented feature, with nothing in the diff to show
+# it because data_staged/ is generated and uncommitted.  Re-assemble without the variant before
+# building anything a customer receives.
+extends: Freenove-ESP32-WROVER + perf-lean
+
+# THE BENCHMARK TASK'S SETTINGS, for the same reason and by the same mechanism as the `-noradio`
+# env: no camera, no vision codec, no radio, so not the application's 1.5 MB system share.  An
+# override by POSITION -- keep it below the `extends:`.  [B1146]
+file: runtime-defaults/Settings-Lamb.wrover-bench.scm -> Settings-Lamb.scm

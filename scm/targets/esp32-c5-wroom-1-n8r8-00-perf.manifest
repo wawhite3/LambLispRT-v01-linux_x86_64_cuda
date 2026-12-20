@@ -1,0 +1,29 @@
+# esp32-c5-wroom-1-n8r8-00-perf -- the PERF leg's image for esp32-c5-wroom-1-n8r8-00.
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-11-12
+#
+# The board's own ship list MINUS the peripheral payload (see base/perf-lean.manifest for the
+# measurement that motivates it and for why each drop is safe).  Inheriting rather than copying is
+# the point: [P251] measured scm/targets/ as 25 files expressing 14 distinct lists, several
+# differing by one line stored as a 58-line copy.  A change to esp32-c5-wroom-1-n8r8-00.manifest reaches this image
+# automatically.
+#
+# CORRECTED 2026-11-22 -- THE CLAIM THAT USED TO SIT HERE WAS THE OPPOSITE OF WHAT THE CODE DOES,
+# AND IT WAS REASSURING, WHICH IS THE DANGEROUS DIRECTION.  It read: "IT STAGES TO
+# data_staged/esp32-c5-wroom-1-n8r8-00-perf/, NOT OVER THE BOARD'S IMAGE, AND THAT SEPARATION IS
+# LOAD-BEARING ... so a lean image cannot end up where a release looks."  `w3_assemble` does the
+# opposite: selected by `W3_MANIFEST_VARIANT=perf` it stages THIS list to
+# data_staged/esp32-c5-wroom-1-n8r8-00/ -- the same directory as the full list, overwriting it -- and its own
+# comment says so ("stages it to data_staged/<env>/ as usual, so no caller has to learn a second
+# directory name").
+#
+# SO THE GUARD IS A REFUSAL, NOT A SEPARATION: `w3_make_release_one` REFUSES to cut a package
+# while any W3_MANIFEST_VARIANT is set.  That is what stops a crippled filesystem reaching a
+# customer, and it only covers the process that has the variable set -- a `data_staged/esp32-c5-wroom-1-n8r8-00/`
+# left holding a lean list is invisible to the next session's release.  RE-ASSEMBLE WITHOUT THE
+# VARIANT before building anything a customer receives.
+#
+# (A directory named data_staged/esp32-c5-wroom-1-n8r8-00-perf/ does exist, which is what made the old claim
+# look true.  It comes from running `w3 make assemble esp32-c5-wroom-1-n8r8-00-perf` DIRECTLY -- the
+# variant manifest's name used as an env name -- which is a second, unrelated path.)
+extends: esp32-c5-wroom-1-n8r8-00 + perf-lean

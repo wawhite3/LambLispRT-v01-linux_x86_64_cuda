@@ -1,0 +1,8 @@
+# Copyright 2026 by Frobenius Norm LLC 2026-12-13
+# [P335] The Portenta with its SDRAM: the same file list as portenta-h7-iram.
+extends: portenta-h7-iram
+# the SDRAM holds the pool; the -iram limits on it do not apply here
+file: runtime-defaults/Settings-Lamb.scm -> Settings-Lamb.scm
+# [P343] the M4 Lisp reads m4/X in place of X: its own memory settings, not the M7's
+file: runtime-defaults/Settings-Lamb.portenta-dual-m4.scm -> m4/Settings-Lamb.scm
+file: tests/ll_tests/link-bench.scm -> ll_tests/link-bench.scm

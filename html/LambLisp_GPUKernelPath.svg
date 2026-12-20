@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330">
+<rect width="1000" height="330" fill="#ffffff"/>
+<defs><marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#00468c"/></marker><marker id="arrs" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto"><polygon points="9 0,0 3.5,9 7" fill="#00468c"/></marker></defs>
+<text x="500.0" y="32" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#00468c" text-anchor="middle" font-weight="bold">From a Scheme procedure to a GPU kernel</text>
+<rect x="30" y="80" width="168" height="108" rx="6" fill="#d0e8ff" stroke="#00468c" stroke-width="1.6"/>
+<text x="114.0" y="102" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#00468c" text-anchor="middle" font-weight="bold">Scheme procedure</text>
+<text x="114.0" y="124" font-family="Courier New, Courier, monospace" font-size="12" fill="#0d1a2e" text-anchor="middle">(define (f x) ...)</text>
+<line x1="200" y1="134.0" x2="220" y2="134.0" stroke="#00468c" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="222" y="80" width="168" height="108" rx="6" fill="#e8d4ff" stroke="#00468c" stroke-width="1.6"/>
+<text x="306.0" y="102" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#00468c" text-anchor="middle" font-weight="bold">bytecode</text>
+<text x="306.0" y="124" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">the same compiler</text>
+<text x="306.0" y="142" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">as on the CPU</text>
+<line x1="392" y1="134.0" x2="412" y2="134.0" stroke="#00468c" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="414" y="80" width="168" height="108" rx="6" fill="#e8d4ff" stroke="#00468c" stroke-width="1.6"/>
+<text x="498.0" y="102" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#00468c" text-anchor="middle" font-weight="bold">types and checks</text>
+<text x="498.0" y="124" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">types inferred,</text>
+<text x="498.0" y="142" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">helpers inlined,</text>
+<text x="498.0" y="160" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">index checks added</text>
+<line x1="584" y1="134.0" x2="604" y2="134.0" stroke="#00468c" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="606" y="80" width="168" height="108" rx="6" fill="#ffe0c2" stroke="#b35c00" stroke-width="1.6"/>
+<text x="690.0" y="102" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#b35c00" text-anchor="middle" font-weight="bold">PTX</text>
+<text x="690.0" y="124" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">GPU assembly text,</text>
+<text x="690.0" y="142" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">made in LambLisp</text>
+<line x1="776" y1="134.0" x2="796" y2="134.0" stroke="#00468c" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="798" y="80" width="168" height="108" rx="6" fill="#d4f7d4" stroke="#00468c" stroke-width="1.6"/>
+<text x="882.0" y="102" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#00468c" text-anchor="middle" font-weight="bold">CUDA driver</text>
+<text x="882.0" y="124" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">compiles it for</text>
+<text x="882.0" y="142" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">the GPU it finds</text>
+<text x="500.0" y="214" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8899aa" text-anchor="middle" font-style="italic">No CUDA compiler is needed.  A kernel is rebuilt at its next launch when a global value it reads has changed.</text>
+<rect x="30" y="238" width="940" height="62" rx="6" fill="#d8e4f0" stroke="#00468c" stroke-width="1.6"/>
+<text x="500.0" y="260" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#00468c" text-anchor="middle" font-weight="bold">NVIDIA libraries, called directly from Scheme</text>
+<text x="500.0" y="282" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">cuBLAS · cuFFT · cuRAND · cuSOLVER · cuSPARSE · CUB · NPP · VPI · nvJPEG   -- on the same GPU arrays as your own kernels, with no copies</text>
+</svg>

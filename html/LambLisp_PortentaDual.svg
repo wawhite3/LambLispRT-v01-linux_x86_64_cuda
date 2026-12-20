@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="350" viewBox="0 0 1000 350">
+<rect width="1000" height="350" fill="#ffffff"/>
+<defs><marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#00468c"/></marker><marker id="arrs" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto"><polygon points="9 0,0 3.5,9 7" fill="#00468c"/></marker></defs>
+<text x="500.0" y="32" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#00468c" text-anchor="middle" font-weight="bold">Two LambLisps on one Portenta H7</text>
+<text x="500.0" y="54" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8899aa" text-anchor="middle" font-style="italic">portenta-h7-dual</text>
+<rect x="30" y="80" width="330" height="190" rx="6" fill="#d0e8ff" stroke="#00468c" stroke-width="1.6"/>
+<text x="195.0" y="102" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#00468c" text-anchor="middle" font-weight="bold">Cortex-M7: communication</text>
+<text x="195.0" y="124" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">network, file transfers, console</text>
+<text x="195.0" y="142" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">Lisp heap: lower 4 MB of SDRAM</text>
+<text x="195.0" y="160" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">console: first USB serial port</text>
+<text x="195.0" y="178" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">files: /lfs, read and write</text>
+<text x="195.0" y="196" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">its own garbage collector</text>
+<rect x="640" y="80" width="330" height="190" rx="6" fill="#ffe0c2" stroke="#b35c00" stroke-width="1.6"/>
+<text x="805.0" y="102" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#b35c00" text-anchor="middle" font-weight="bold">Cortex-M4: control loop</text>
+<text x="805.0" y="124" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">deadlines not disturbed by traffic</text>
+<text x="805.0" y="142" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">Lisp heap: upper 4 MB of SDRAM</text>
+<text x="805.0" y="160" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">console: second USB serial port</text>
+<text x="805.0" y="178" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">files: reads the M7's, cannot write</text>
+<text x="805.0" y="196" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">its own garbage collector</text>
+<text x="500" y="112" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#00468c" text-anchor="middle" font-weight="bold">link port</text>
+<text x="500" y="132" font-family="Courier New, Courier, monospace" font-size="12" fill="#0d1a2e" text-anchor="middle">(open-link-port)</text>
+<line x1="366" y1="165" x2="634" y2="165" stroke="#00468c" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arrs)"/>
+<text x="500" y="192" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">one write is one message:</text>
+<text x="500" y="210" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">it arrives whole, or is dropped whole</text>
+<text x="500" y="228" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#0d1a2e" text-anchor="middle">when the reader is 4 KB behind</text>
+<text x="500" y="250" font-family="Courier New, Courier, monospace" font-size="12" fill="#0d1a2e" text-anchor="middle">(link-drops)</text>
+<text x="500.0" y="310" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8899aa" text-anchor="middle" font-style="italic">Neither side waits on the other, so a stalled reader never holds up the control loop.</text>
+</svg>

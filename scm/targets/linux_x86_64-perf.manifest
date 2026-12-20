@@ -1,0 +1,21 @@
+# linux_x86_64, PERF APP ONLY -- the host's default list is untouched.
+#
+# WHY THIS FILE EXISTS.  `base/host.manifest` stages three WHOLE DIRECTORIES -- `tests/ll_tests`,
+# `vendor/gabriel`, `vendor/upy_perf_bench` -- so a host FS is 412 .scm files where an embedded perf
+# leg stages 46.  That library is resident at boot, and it is why x86 needs a bigger cell pool than a
+# board to boot the same build at all: measured 2026-12-17, linux_x86_64 refuses at 40,960 cells with
+# CELL POOL TOO SMALL and boots at 49,152 holding ~38,500 live, against a board that runs its whole
+# roster from a 32,768-cell block 0.  A cellpop-max probe cannot ask about a pool the host cannot
+# boot in, so the host's load has to resemble the embedded perf load before the question means
+# anything.
+#
+# `_w3_tier_manifest_variant()` deliberately does NOT apply the shared lean BOARD image to a host env,
+# and it looks for `<env>-<app>.manifest` first -- so this is the sanctioned place for a host's own
+# lean perf list, and it needs no change to the toolset.
+#
+# SCOPE: `W3_MANIFEST_VARIANT=perf` only.  `scm/targets/linux_x86_64.manifest` still stages the full
+# library for every other use of the host build.
+extends: linux_x86_64 + app-perf
+-ll_tests
+-ll_tests/gabriel
+-ll_tests/upy_perf_bench

@@ -1,0 +1,53 @@
+# Freenove-4WD-Car-Kit-ESP32-conform -- the CORRECTNESS tiers' image: no benches at all, LLIP kept so a suite can be pushed.
+#
+# Copyright 2026 by Frobenius Norm LLC 2026-11-22
+#
+# The board's own ship list MINUS what this tier does not run.  See base/conform-lean.manifest for
+# what comes out and why each drop is safe, and base/lean-peripherals.manifest for the shared
+# hardware payload and the boot-time measurement behind it.
+#
+# INHERITING RATHER THAN COPYING IS THE POINT.  [P251] measured scm/targets/ as 25 files
+# expressing 14 distinct lists, several differing by one line stored as a 58-line copy.  A change
+# to Freenove-4WD-Car-Kit-ESP32.manifest reaches this image automatically.
+#
+# SELECTED BY `W3_MANIFEST_VARIANT=conform`, which stages this list to data_staged/Freenove-4WD-Car-Kit-ESP32/ --
+# the SAME directory as the full list, overwriting it.  That is the mechanism's actual behaviour
+# (w3_make.sh, w3_assemble), and it is why `w3_make_release_one` REFUSES to cut a package while
+# any variant is set: a customer filesystem silently missing these modules would boot, pass a
+# smoke test, and fail at the customer on a documented feature, with nothing in the diff to show
+# it because data_staged/ is generated and uncommitted.  Re-assemble without the variant before
+# building anything a customer receives.
+extends: Freenove-4WD-Car-Kit-ESP32 + conform-lean
+
+# THREE DROPS THIS BOARD OWNS, because they are 4WD hardware and no shared base can name them.
+# `sonar-bench.scm` and `sonar-noecho-width.scm` are [P126] R6's two sonar arms and the no-echo
+# pulse-width measurement -- application-domain measurement on the only HC-SR04 in the lab (owner,
+# 2026-10-07), which is why the board manifest keeps them and says they cannot move.  A correctness
+# tier loads neither, and `sonar-flash.scm` is a WS2812 proximity alarm it also never calls.
+#
+# THEY ARE NOT ROUNDING.  Blocked, the three are ~20 KB, and the conform tier clears this
+# partition by 16,384 B WITHOUT them -- four blocks.  [B1120] is exactly what a four-block margin
+# does when two unrelated additions land three weeks apart, so spending the margin on files this
+# tier cannot execute is the same mistake one size smaller.
+-tests/ll_tests/sonar-bench.scm
+-tests/ll_tests/sonar-noecho-width.scm
+-features/sonar-flash.scm
+
+# AND ONE CONFORM SUITE IS SHIPPED IN THE IMAGE, WHICH IS NOT A CONVENIENCE -- IT CREATES THE
+# DIRECTORY.  With every `ll_tests/*` entry dropped (five by `conform-lean`, two above) this image
+# contains NO `ll_tests/` path at all, so LittleFS has no such directory, and the LLIP push that
+# stages the tier fails at its FIRST file with
+#     [llip] ERROR: open /ll_tests/conform-runner.scm not acked
+# -- the `op` verb opens a file, it does not create intermediate directories.  Measured 2026-11-24:
+# the lean image left 270,336 B free, i.e. space was never the problem at that point, and the stage
+# still could not place one 13 KB file.
+#
+# `r5rs-pitfall.scm` IS THE ONE TO SHIP because it is already a member of the conform tier -- so
+# this costs the image 10,555 B that the tier was going to push anyway, and saves a push.  A
+# zero-byte placeholder would also make the directory and would be a file whose only purpose is to
+# exist, which is the kind of thing nobody later dares delete because its reason is not visible.
+# AND IT NEEDS THE `file: src -> dest` FORM, not a bare path.  A bare `tests/ll_tests/X.scm` stages
+# to the image ROOT as `X.scm` -- measured: the first attempt raised the image by one block and left
+# `ll_tests/` still absent.  The base manifest already uses the explicit form for every file it puts
+# in that directory, and the runner loads `ll_tests/r5rs-pitfall.scm` by that exact path.
+file: tests/ll_tests/r5rs-pitfall.scm -> ll_tests/r5rs-pitfall.scm
